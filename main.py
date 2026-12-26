@@ -1,39 +1,24 @@
-"""Battery excuse entry.
+"""The battery gets the last word this time."""
 
-Writes the battery's one-line excuse for dying at 12 percent
-to /output/entry.txt.
-"""
-
+import os
 from pathlib import Path
 
-LIMIT = 160
-OUTPUT = Path("/output/entry.txt")
-
-excuse = (
-    "I quit at 12% after ten minutes as your flashlight, "
-    "hunting the charger tangled under your pillow."
+LIMIT = 140
+EXCUSE = (
+    "I died at 12% lighting your hunt for the charger "
+    "you'd been sleeping on all night."
 )
 
 
-def check(text):
-    if not text.strip():
-        raise ValueError("empty entry")
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry has to stay on one line")
-    if text != text.strip() or "  " in text or "\t" in text:
-        raise ValueError("stray spaces in entry")
-    if "12%" not in text:
-        raise ValueError("the excuse has to mention 12%")
-    if len(text) > LIMIT:
-        raise ValueError(f"entry is {len(text)} chars, limit is {LIMIT}")
-    return text
-
-
 def main():
-    line = check(excuse)
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(line, encoding="utf-8")
-    OUTPUT.chmod(0o644)
+    assert "12%" in EXCUSE
+    assert "\n" not in EXCUSE and len(EXCUSE) <= LIMIT
+    out = Path(os.environ.get("ENTRY_OUT", "/output/entry.txt"))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(EXCUSE, encoding="utf-8")
+    out.chmod(0o644)
+    # Read it back; a truncated write should fail here, not later.
+    assert out.read_text(encoding="utf-8") == EXCUSE
 
 
 if __name__ == "__main__":

@@ -5,8 +5,8 @@ from pathlib import Path
 
 LIMIT = 140
 EXCUSE = (
-    "I died at 12% lighting your hunt for the charger "
-    "you'd been sleeping on all night."
+    "Sorry, Mom \u2014 my last 12% died as a flashlight at 2:14 a.m., "
+    "lighting his hunt for the charger in his hand."
 )
 
 
